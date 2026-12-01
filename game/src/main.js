@@ -200,6 +200,10 @@ function update(dt) {
           game.combo += 1;
           game.comboTime = 2.5;
           game.score += 5;
+          if (game.score > game.hiScore) {
+            game.hiScore = game.score;
+            saveHiScore();
+          }
           sound.graze();
           game.fx.floatText(p.x, p.y - 26, 'GRAZE +5', '#aefcff');
         }
